@@ -6,3 +6,7 @@
 *.sqlite*
 *.pdf
 private/
+
+__pycache__/
+.venv/
+output/
