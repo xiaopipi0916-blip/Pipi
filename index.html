@@ -4,15 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="把两个人的聊天记录整理成一份可打印的聊天年鉴。">
-<title>两人之间 · 聊天年鉴</title>
+<title>我们 · 聊天年鉴</title>
 <link rel="stylesheet" href="style.css">
 <script src="report.js" defer></script>
 </head>
 <body>
-<header><a href="./">两人之间 <span>· 聊天年鉴</span></a><button id="print">打印 / 存为 PDF</button></header>
+<header><a href="./">我们 <span>· 聊天年鉴</span></a><button id="print">打印 / 存为 PDF</button></header>
 <main>
 <section class="intro">
-<div><p id="edition"></p><h1>两人之间</h1><p id="range"></p></div>
+<div class="intro-copy">
+<p id="edition"></p>
+<h1>我们</h1>
+<div id="participants" class="participants" aria-label="会话双方"></div>
+<p id="range"></p>
+</div>
 <div class="controls"><label class="import">导入聊天 JSON<input id="file" type="file" accept=".json,application/json"></label><button id="demo">查看示例</button><p>文件仅在浏览器本地处理。<br><a href="assets/demo-chat.json" download>下载演示数据</a> · <a href="https://github.com/xiaopipi0916-blip/Pipi/blob/main/GUIDE.md">查看导出教程</a></p><p id="status" role="status"></p></div>
 </section>
 <div id="metrics" class="metrics"></div>
@@ -21,6 +26,6 @@
 <section class="panel"><h2>怎么称呼对方</h2><div class="word-controls"><form id="words-form"><label for="words">输入想查的词，用逗号隔开</label><div><input id="words" value="早安，晚安，宝宝"><button>更新</button></div></form></div><div id="words-chart"></div></section>
 <section class="panel"><h2>聊得最多的日子</h2><ol id="moments"></ol></section>
 </main>
-<footer>两人之间 · 聊天年鉴</footer>
+<footer>我们 · 聊天年鉴</footer>
 </body>
 </html>

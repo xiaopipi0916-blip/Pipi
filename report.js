@@ -58,6 +58,25 @@ function demo() {
   return rows;
 }
 
+function renderParticipants(senders, isDemo) {
+  const participants = senders.map((sender, index) => {
+    const entry = node('span', undefined, 'participant');
+    const avatar = node('span', undefined, 'avatar');
+    avatar.setAttribute('aria-hidden', 'true');
+    if (isDemo) {
+      const image = node('img');
+      image.src = index === 0 ? './assets/avatar-a.png' : './assets/avatar-b.png';
+      image.alt = '';
+      avatar.append(image);
+    } else {
+      avatar.textContent = Array.from(sender)[0];
+    }
+    entry.append(avatar, node('span', sender, 'participant-name'));
+    return entry;
+  });
+  byId('participants').replaceChildren(...participants);
+}
+
 let messages;
 let daily;
 
@@ -74,7 +93,9 @@ function render(input, isDemo) {
   const dates = [...daily.keys()].sort();
   const years = [...new Set(dates.map(date => date.slice(0, 4)))];
   byId('edition').textContent = isDemo ? '虚构数据 · 示例年鉴' : '我的聊天年鉴';
-  byId('range').textContent = `${dates[0]} 至 ${dates.at(-1)} · ${[...new Set(messages.map(row => row.sender))].join(' 与 ')}`;
+  const senders = isDemo ? ['阿青', '小满'] : [...new Set(messages.map(row => row.sender))];
+  renderParticipants(senders, isDemo);
+  byId('range').textContent = `${dates[0]} 至 ${dates.at(-1)}`;
   byId('year').replaceChildren(...years.map(year => node('option', year)));
   byId('year').value = years.at(-1);
   const durationLabel = values => values.length

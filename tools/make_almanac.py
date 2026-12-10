@@ -16,13 +16,14 @@ W,H=1440,840
 PAPER='#fcfaf5'; INK='#302b27'; MUTED='#706862'; BLUE='#52758c'; PINK='#ae5776'; GRID='#ded6cf'
 COLORS=[BLUE,PINK,'#9c803f','#6d806d','#837195','#a75c4b']
 FONT='/System/Library/Fonts/Supplemental/Songti.ttc'
+ASSETS = Path(__file__).resolve().parents[1] / 'assets'
 
 def put(d,x,y,s,n=30,c=INK,anchor=None):
     d.text((x,y),str(s),font=ImageFont.truetype(FONT,n),fill=c,anchor=anchor)
 
 def sheet(n,title,note,size=(W,H)):
     im=Image.new('RGB',size,PAPER); d=ImageDraw.Draw(im)
-    put(d,65,46,'我们的聊天记录',22,MUTED)
+    put(d,65,46,'我们 · 聊天年鉴',22,MUTED)
     put(d,size[0]-66,59,f'图 {n:02d} / 09',22,MUTED,'ra')
     put(d,65,100,f'{n:02d}',27,PINK)
     put(d,165,82,title,53)
@@ -266,7 +267,7 @@ def main(source,out,partner, nickname, words=None, focus_phrase=None):
         pdf.setFont('STSong-Light',size); pdf.setFillColor(HexColor(color)); pdf.drawString(x,y,s)
     def start(n,section):
         pdf.setFillColor(HexColor(PAPER)); pdf.rect(0,0,596,842,fill=1,stroke=0)
-        text(49,791,f'我和{nickname}的聊天记录',12,MUTED)
+        text(49,791,'我们 / 聊天年鉴',12,MUTED)
         pdf.setStrokeColor(HexColor(GRID)); pdf.line(49,775,546,775)
         text(49,37,section,10,MUTED); text(518,37,f'{n} / 6',10,MUTED)
     def place(index,top,width):
@@ -274,8 +275,11 @@ def main(source,out,partner, nickname, words=None, focus_phrase=None):
         pdf.drawImage(str(images[index]),(595.28-width)/2,top-height,width,height)
         return top-height
     start(1,'摘要与聊天日历')
-    text(49,730,f'我和{nickname}的聊天记录',37)
-    text(49,689,'一份由微信对话写成的年鉴',19,PINK)
+    text(49,730,'我们',43)
+    for index, suffix in enumerate(('a', 'b')):
+        pdf.drawImage(str(ASSETS / f'avatar-{suffix}.png'), 49 + 38 * index, 672,
+                      width=34, height=34, mask='auto')
+    text(132,681,f'我  /  {nickname}',19,PINK)
     text(49,637,f'{rows[0][0]:%Y-%m-%d} 至 {rows[-1][0]:%Y-%m-%d}',14,MUTED)
     text(49,592,f'摘要   共 {len(rows):,} 条消息，跨 {len(day):,} 个有消息的日期。',16)
     place(0,535,510)
