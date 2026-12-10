@@ -61,7 +61,10 @@ def main(source,out,partner, nickname, words=None, focus_phrase=None):
     for index, record in enumerate(original):
         if record['type'] in {'system', 'call'}:
             continue
-        timestamp = datetime.fromisoformat(record['timestamp'])
+        raw_timestamp = record['timestamp']
+        if raw_timestamp.endswith('Z'):
+            raw_timestamp = raw_timestamp[:-1] + '+00:00'
+        timestamp = datetime.fromisoformat(raw_timestamp)
         if timestamp.tzinfo is None:
             raise SystemExit(f'第 {index + 1} 条消息需要带时区的时间。')
         rows.append((timestamp.astimezone(timezone), index, record))
