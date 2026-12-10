@@ -2,6 +2,8 @@
 
 [在线体验](https://xiaopipi0916-blip.github.io/Pipi/) · [查看完整教程](GUIDE.md)
 
+[![聊天年鉴虚构样例预览](assets/年鉴预览.jpg)](https://xiaopipi0916-blip.github.io/Pipi/)
+
 把一段微信私聊做成一份可以打印的年鉴。图表包括聊天日历、30 个可核对的聊天节点、媒体分享、称呼变化、口头禅、聊天词典、每天的首末消息、回复速度和生活词云。报告使用本地文件生成。
 
 **第一次做？** 先双击 `index.html` 看虚构数据演示，再跟着 [从微信备份到聊天年鉴](GUIDE.md) 做一遍。
@@ -15,7 +17,7 @@
 
 ## 先试试看
 
-打开本目录的 `index.html`。虚构聊天样例会自动显示。也可以点「导入聊天 JSON」，选择 [example.json](example.json) 或自己转换出的文件。这个入口适合快速检查数据，并能用浏览器打印当前预览。
+打开本目录的 `index.html`。虚构聊天样例会自动显示。也可以点「导入聊天 JSON」，选择 [example.json](example.json) 、[一整年的虚构样例](assets/demo-chat.json)或自己转换出的文件。这个入口适合快速检查数据，并能用浏览器打印当前预览。
 
 六页 PDF 和九张高清图由 `tools/make_almanac.py` 生成。它是独立的本地命令，详见教程。网页无需服务器，图片和 PDF 生成器在 Mac 上运行。
 

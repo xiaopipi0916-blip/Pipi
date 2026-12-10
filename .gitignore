@@ -10,3 +10,5 @@ private/
 __pycache__/
 .venv/
 output/
+
+!assets/demo-chat.json
